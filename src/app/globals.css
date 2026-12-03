@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f3ff; --ink: #15112e; --mut: #5b5680; --glass: rgba(255,255,255,.72); --bd: rgba(21,17,46,.14);
+  --grad: linear-gradient(100deg,#7c5cff,#ff4fd8 55%,#ffb04f);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0818; --ink: #f4f0ff; --mut: #a59fcb; --glass: rgba(255,255,255,.06); --bd: rgba(255,255,255,.15); }
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); }
+:focus-visible { outline: 3px solid #ff4fd8; outline-offset: 3px; }
+
+.orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(600px 420px at 12% 8%, rgba(124,92,255,.38), transparent),
+              radial-gradient(520px 420px at 88% 18%, rgba(255,79,216,.3), transparent),
+              radial-gradient(520px 420px at 60% 95%, rgba(255,176,79,.2), transparent); }
+.grad { background: var(--grad); }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.btn { border: 0; border-radius: 999px; padding: .65em 1.3em; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--bg); transition: transform .15s, box-shadow .15s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px -8px #ff4fd8; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-g { background: var(--grad); color: #fff; }
+.btn-o { background: var(--glass); color: var(--ink); border: 1px solid var(--bd); }
+.chip { flex: none; border: 1px solid var(--bd); background: var(--glass); border-radius: 999px; padding: .5em 1.1em; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; }
+.tag { border: 1px solid var(--bd); border-radius: 999px; padding: 0 .7em; font-size: .8rem; font-weight: 600; }
+.badge { position: absolute; top: 12px; background: rgba(11,8,24,.72); color: #fff; border-radius: 999px; padding: .1em .75em; font-size: .85rem; font-weight: 600; }
+.inp { width: 100%; border-radius: 14px; border: 1px solid var(--bd); background: #fff; color: #15112e; padding: .65em .9em; }
+.lbl { display: grid; gap: 4px; font-weight: 600; position: relative; }
